@@ -1,0 +1,24 @@
+MORE & MORE PLAYSTATION — BILLING V3 PWA
+
+ISI PAKET
+- index.html: aplikasi billing
+- manifest.webmanifest: identitas PWA
+- sw.js: cache app shell agar aplikasi dapat dibuka kembali
+- icons/: ikon aplikasi
+
+CARA PUBLISH (HOSTING STATIS)
+1. Ekstrak ZIP ini.
+2. Unggah isi folder moremore_v3_pwa ke layanan hosting statis yang mendukung HTTPS.
+3. Buka URL HTTPS hasil hosting di Chrome Android.
+4. Pilih menu Chrome (⋮) > Instal aplikasi / Tambahkan ke layar utama.
+
+PENTING SEBELUM PINDAH KE ALAMAT BARU
+- Data billing disimpan di penyimpanan browser (localStorage), bukan otomatis di server.
+- Alamat/domain baru memiliki penyimpanan browser yang terpisah.
+- Sebelum mulai memakai alamat baru, buka billing lama dan tekan Unduh backup.
+- Setelah aplikasi di alamat baru dibuka, gunakan Pulihkan backup.
+- Jangan hapus data browser atau aplikasi lama sebelum memastikan backup berhasil dipulihkan.
+- Data tidak otomatis tersinkron ke komputer atau HP lain.
+
+CATATAN
+Paket ini mempertahankan aturan billing yang ada. Uji terlebih dahulu dengan data percobaan.

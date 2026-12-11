@@ -1,0 +1,87 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172554"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="More & More PS"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>More & More PlayStation</title>
+<style>
+body{margin:0;background:#f3f5f9;color:#172033;font:15px system-ui}header{background:#172554;color:white;padding:18px}main{max-width:760px;margin:auto;padding:12px}.card{background:white;border:1px solid #ddd;border-radius:14px;padding:14px;margin:12px 0}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px}label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f8fafc;padding:10px;border-radius:10px}.stat small{display:block;color:#64748b}.stat b{font-size:20px}.units{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.unit{padding:9px;text-align:center;border:1px solid #ddd;border-radius:9px;background:#f0fdf4}.busy{background:#fff7ed;border-color:#fdba74}.unit small{display:block}.timer{display:block;font-size:18px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}.timer.warn{color:#b45309}.timer.expired{color:#b91c1c}.total{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;margin-top:12px}.total strong{display:block;color:#1d4ed8;font-size:26px}button{width:100%;padding:12px;border:0;border-radius:10px;background:#1d4ed8;color:white;font-weight:700;margin-top:10px}button.alt{background:#e2e8f0;color:#172033}button.red{background:#fee2e2;color:#991b1b}button:disabled{opacity:.4}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.scroll{overflow:auto}.muted{font-size:12px;color:#64748b}.note{background:#fffbeb;padding:10px;border-radius:9px;font-size:12px}footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
+</style></head><body><header><h1>MORE & MORE PLAYSTATION</h1><div style="font-size:11px;color:#c7d2fe">BILLING RENTAL • PEMBAYARAN DI MUKA</div></header><main><div id="connectionNotice" class="note" role="status" style="margin:8px 0 12px">Memeriksa koneksi internet…</div>
+<section class="card"><h2>Ringkasan</h2><div class="stats"><div class="stat"><small>Omzet hari ini</small><b id="today">Rp0</b></div><div class="stat"><small>Pembayaran hari ini</small><b id="count">0</b></div><div class="stat"><small>Omzet bulan ini</small><b id="month">Rp0</b></div><div class="stat"><small>Unit terpakai</small><b id="busyCount">0/9</b></div></div></section>
+<section class="card"><h2>Status unit</h2><div class="units" id="units"></div><p class="muted">Timer berjalan otomatis. 10 menit terakhir ditandai warna kuning; saat 00:00 unit tetap terpakai sampai kasir mengakhiri sesi. Pelanggan dapat memperpanjang.</p></section>
+<section class="card"><h2>1. Sewa baru — bayar di muka</h2><div class="grid"><div><label>Unit kosong</label><select id="newUnit"></select></div><div><label>Nama pelanggan (opsional)</label><input id="customer" placeholder="Nama"></div></div><div class="grid"><div><label>Jam</label><input id="newH" type="number" min="0" value="1"></div><div><label>Menit</label><input id="newM" type="number" min="0" max="59" value="0"></div></div><div class="total"><small>Tagihan awal</small><strong id="newPrice">Rp5.000</strong><span class="muted" id="newExplain"></span></div><button id="start">Konfirmasi pembayaran & mulai</button><p class="muted">Unit baru aktif setelah kasir mengonfirmasi bahwa pembayaran sudah diterima.</p></section>
+<section class="card"><h2>2. Perpanjangan waktu</h2><label>Unit terpakai</label><select id="extendUnit"></select><div class="note" id="sessionInfo">Pilih unit aktif.</div><div class="grid"><div><label>Tambah jam</label><input id="addH" type="number" min="0" value="1"></div><div><label>Tambah menit</label><input id="addM" type="number" min="0" max="59" value="0"></div></div><div class="total"><small>Biaya tambahan (bayar sebelum lanjut)</small><strong id="extendPrice">Rp4.000</strong><span class="muted" id="extendExplain"></span></div><button id="extend">Konfirmasi pembayaran perpanjangan</button><p class="muted">Biaya tambahan = tarif untuk seluruh akumulasi durasi dikurangi jumlah yang sudah dibayar. Tarif 2 jam pertama hanya dikenakan sekali.</p></section>
+<section class="card"><h2>3. Akhiri sesi</h2><label>Unit</label><select id="endUnit"></select><p class="muted">Sisa waktu yang sudah dibayar hangus dan tidak dikembalikan.</p><button class="red" id="end">Akhiri sesi & kosongkan unit</button></section>
+<section class="card"><h2>Tarif rental</h2><div class="scroll"><table><tr><th>Jenis</th><th>2 jam pertama</th><th>Berikutnya</th></tr><tr><td>PS3 (6 unit)</td><td>Rp5.000/jam</td><td>Rp4.000/jam</td></tr><tr><td>PS4 (2 unit)</td><td>Rp7.000/jam</td><td>Rp6.000/jam</td></tr><tr><td>VIP (1 unit)</td><td>Rp10.000/jam</td><td>Rp10.000/jam</td></tr></table></div><p class="muted">Tarif dihitung proporsional per menit.</p></section>
+<section class="card"><h2>Riwayat pembayaran</h2><label>Filter bulan</label><input id="filter" type="month"><button class="alt" id="csv">Unduh laporan CSV</button><div class="scroll"><table><thead><tr><th>Waktu</th><th>Unit</th><th>Jenis</th><th>Durasi</th><th>Dibayar</th></tr></thead><tbody id="history"></tbody></table></div><p class="muted" id="rows"></p></section>
+<section class="card"><h2>Backup data</h2><p class="muted">Data tersimpan di browser HP ini. Unduh backup berkala agar riwayat tidak hilang jika data browser terhapus atau pindah HP.</p><button class="alt" id="backup">Unduh backup</button><button class="alt" id="restore">Pulihkan backup</button><input id="file" type="file" accept="application/json" hidden><p class="note">Data tidak otomatis tersinkron ke HP lain. Jangan hapus data situs sebelum membuat backup.</p></section><footer>More & More PlayStation • Billing lokal</footer></main>
+<script>
+const units=[...Array.from({length:6},(_,i)=>({id:'PS3-'+(i+1),type:'PS3'})),...Array.from({length:2},(_,i)=>({id:'PS4-'+(i+1),type:'PS4'})),{id:'VIP-1',type:'VIP'}];
+const rate={PS3:[5000,4000],PS4:[7000,6000],VIP:[10000,10000]},KEY='moremore_ps_billing_v2';
+let db={payments:[],active:{}};const $=x=>document.getElementById(x),fmt=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.payments)&&x.active)db=x}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function price(t,m){return Math.round((Math.min(m,120)*rate[t][0]+Math.max(0,m-120)*rate[t][1])/60)}
+function mins(a,b){return Math.max(0,+$(a).value||0)*60+Math.max(0,+$(b).value||0)}
+function duration(m){return Math.floor(m/60)+' jam '+m%60+' menit'}
+function day(v){let d=new Date(v);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let today=day(Date.now()),month=today.slice(0,7),p=db.payments.filter(x=>day(x.at)===today);
+ $('today').textContent=fmt(p.reduce((a,x)=>a+x.amount,0));$('count').textContent=p.length;
+ $('month').textContent=fmt(db.payments.filter(x=>day(x.at).slice(0,7)===month).reduce((a,x)=>a+x.amount,0));
+ let free=units.filter(x=>!db.active[x.id]),busy=units.filter(x=>db.active[x.id]);$('busyCount').textContent=busy.length+'/9';
+ $('units').innerHTML=units.map(x=>{let a=db.active[x.id];return '<div class="unit '+(a?'busy':'')+'"><b>'+x.id+'</b><small>'+(a?'Terpakai':'Kosong')+'</small>'+(a?'<span class="timer" data-timer="'+x.id+'">--:--:--</span>':'')+'</div>'}).join('');
+ $('newUnit').innerHTML=free.map(x=>'<option value="'+x.id+'">'+x.id+'</option>').join('');
+ ['extendUnit','endUnit'].forEach(id=>$(id).innerHTML=busy.map(x=>'<option value="'+x.id+'">'+x.id+' — '+esc(db.active[x.id].customer||'Pelanggan')+'</option>').join(''));
+ $('start').disabled=!free.length;$('extend').disabled=!busy.length;$('end').disabled=!busy.length;
+ let f=$('filter').value||month,rows=db.payments.filter(x=>day(x.at).slice(0,7)===f).slice().reverse();
+ $('history').innerHTML=rows.map(x=>'<tr><td>'+new Date(x.at).toLocaleString('id-ID')+'</td><td>'+x.unit+'</td><td>'+(x.kind==='start'?'Sewa awal':'Perpanjangan')+'</td><td>'+duration(x.minutes)+'</td><td><b>'+fmt(x.amount)+'</b></td></tr>').join('')||'<tr><td colspan="5">Belum ada pembayaran.</td></tr>';
+ $('rows').textContent=rows.length+' pembayaran ditampilkan.';updateNew();updateExtend();
+}
+function updateNew(){let u=units.find(x=>x.id===$('newUnit').value),m=mins('newH','newM'),t=u?.type||'PS3';$('newPrice').textContent=fmt(price(t,m));$('newExplain').textContent=t+' • '+duration(m)}
+function updateExtend(){let id=$('extendUnit').value,s=db.active[id],u=units.find(x=>x.id===id),m=mins('addH','addM');if(!s||!u){$('sessionInfo').textContent='Pilih unit aktif.';$('extendPrice').textContent='Rp0';$('extendExplain').textContent='';$('extend').disabled=true;return}
+let newM=s.minutes+m,charge=Math.max(0,price(u.type,newM)-s.paid);$('sessionInfo').innerHTML='<b>'+id+'</b> • '+esc(s.customer||'Pelanggan')+'<br>Durasi akumulasi: '+duration(s.minutes)+'<br>Total sudah dibayar: '+fmt(s.paid);
+$('extendPrice').textContent=fmt(charge);$('extendExplain').textContent='Setelah tambah: '+duration(newM)+' • total tarif '+fmt(price(u.type,newM));$('extend').disabled=m<=0}
+$('newUnit').onchange=updateNew;$('newH').oninput=updateNew;$('newM').oninput=updateNew;
+$('start').onclick=()=>{let id=$('newUnit').value,u=units.find(x=>x.id===id),m=mins('newH','newM');if(!u||m<=0)return alert('Masukkan durasi lebih dari 0 menit.');let amount=price(u.type,m);if(!confirm('Tagihan '+id+' '+fmt(amount)+'. Pastikan pelanggan sudah membayar. Lanjutkan?'))return;
+let customer=$('customer').value.trim();db.active[id]={customer,minutes:m,paid:amount,endAt:Date.now()+m*60000};db.payments.push({unit:id,customer,kind:'start',minutes:m,amount,at:new Date().toISOString()});save();$('customer').value='';$('newH').value=1;$('newM').value=0;render();alert('Pembayaran dicatat. Unit berstatus terpakai.')};
+$('extendUnit').onchange=updateExtend;$('addH').oninput=updateExtend;$('addM').oninput=updateExtend;
+$('extend').onclick=()=>{let id=$('extendUnit').value,s=db.active[id],u=units.find(x=>x.id===id),m=mins('addH','addM');if(!s||!u||m<=0)return;let total=price(u.type,s.minutes+m),charge=Math.max(0,total-s.paid);if(!confirm('Biaya perpanjangan '+fmt(charge)+'. Pastikan sudah dibayar sebelum lanjut.'))return;
+s.minutes+=m;s.paid=total;s.endAt=Math.max(Date.now(),Number(s.endAt)||Date.now())+m*60000;db.payments.push({unit:id,customer:s.customer,kind:'extend',minutes:m,amount:charge,at:new Date().toISOString()});save();$('addH').value=1;$('addM').value=0;render();alert('Perpanjangan berhasil dicatat.')};
+$('end').onclick=()=>{let id=$('endUnit').value;if(!db.active[id])return;if(!confirm('Akhiri sesi '+id+'? Sisa waktu hangus dan tidak dikembalikan.'))return;delete db.active[id];save();render();alert('Sesi berakhir. Unit kosong.')};
+$('filter').value=day(Date.now()).slice(0,7);$('filter').onchange=render;
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('csv').onclick=()=>{let f=$('filter').value,r=db.payments.filter(x=>day(x.at).slice(0,7)===f),csv=[['Waktu','Unit','Jenis','Pelanggan','Durasi menit','Dibayar'],...r.map(x=>[new Date(x.at).toLocaleString('id-ID'),x.unit,x.kind,x.customer,x.minutes,x.amount])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'laporan-moremore-'+f+'.csv')};
+$('backup').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'backup-moremore.json');$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.payments)||!x.active)throw 0;if(!confirm('Pulihkan backup dan ganti data saat ini?'))return;db=x;save();render();alert('Backup dipulihkan.')}catch(e){alert('File backup tidak valid.')}e.target.value=''};
+function showConnectionStatus(){
+ const el=$('connectionNotice');
+ if(!el)return;
+ el.textContent=navigator.onLine
+  ? 'Koneksi internet tersedia.'
+  : 'Koneksi internet terputus. Jika operasional berhenti, jangan lakukan transaksi sampai koneksi kembali.';
+ el.style.background=navigator.onLine?'#ecfdf5':'#fff7ed';
+ el.style.color=navigator.onLine?'#166534':'#9a3412';
+}
+window.addEventListener('online',showConnectionStatus);
+window.addEventListener('offline',showConnectionStatus);
+showConnectionStatus();
+
+load();
+Object.values(db.active).forEach(s=>{if(!s.endAt)s.endAt=Date.now()+Math.max(0,s.minutes||0)*60000});
+render();
+function updateTimers(){
+ document.querySelectorAll('[data-timer]').forEach(el=>{
+  let s=db.active[el.dataset.timer];if(!s)return;
+  let left=Math.max(0,Math.ceil((Number(s.endAt)-Date.now())/1000));
+  let h=Math.floor(left/3600),m=Math.floor((left%3600)/60),sec=left%60;
+  el.textContent=left===0?'00:00:00 — WAKTU HABIS':
+   String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  el.className='timer'+(left===0?' expired':left<=600?' warn':'');
+ });
+}
+updateTimers();setInterval(updateTimers,1000);
+
+// PWA: service worker untuk cache aplikasi agar dapat dibuka kembali saat offline.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker gagal didaftarkan:', err));
+  });
+}
+</script></body></html>
